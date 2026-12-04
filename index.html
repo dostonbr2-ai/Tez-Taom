@@ -23,11 +23,13 @@
             autoplay
             muted
             playsinline
+            webkit-playsinline
+            preload="auto"
             src="./images/teztaom_logo_animation.mp4"
             onclick="dismissPreloader()"
         ></video>
 
-        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 w-48 h-1 bg-black/10 rounded-full overflow-hidden pointer-events-none">
+        <div class="absolute bottom-8 sm:bottom-6 left-1/2 -translate-x-1/2 w-48 h-1 bg-black/10 rounded-full overflow-hidden pointer-events-none z-10">
             <div class="preloader-bar-fill h-full bg-[#F07B36]"></div>
         </div>
     </div>
@@ -757,7 +759,9 @@
                     dismissPreloader();
                 }
             });
-            pVideo.play().catch(e => console.log('Autoplay handled'));
+            pVideo.play().catch(() => {
+                setTimeout(dismissPreloader, 700);
+            });
         }
 
         window.addEventListener('keydown', dismissPreloader);
