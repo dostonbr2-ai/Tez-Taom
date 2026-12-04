@@ -349,13 +349,18 @@
     <script src="./js/ai-chat.js"></script>
     <script>
         function getSavedFavorites() {
-            let favs = JSON.parse(localStorage.getItem('teztaom_favorites') || '[]');
-            if (favs.length === 0) {
-
-                favs = [1, 2, 4, 7];
-                localStorage.setItem('teztaom_favorites', JSON.stringify(favs));
+            const raw = localStorage.getItem('teztaom_favorites');
+            if (raw === null) {
+                const defaults = [1, 2];
+                localStorage.setItem('teztaom_favorites', JSON.stringify(defaults));
+                return defaults;
             }
-            return favs;
+            try {
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
         }
 
         function renderFavorites() {
@@ -424,25 +429,31 @@
         }
 
         function removeFavorite(dishId) {
-            let favs = getSavedFavorites();
-            favs = favs.filter(id => id !== dishId);
+            let favs = getSavedFavorites().filter(id => id !== dishId);
             localStorage.setItem('teztaom_favorites', JSON.stringify(favs));
+            if (typeof favorites !== 'undefined') favorites = favs;
+            if (typeof updateFavoritesUI === 'function') updateFavoritesUI();
             showToast("Taom sevimlilardan o'chirildi", "trash");
             renderFavorites();
         }
 
         function clearAllFavorites() {
-            if (confirm("Haqiqatan ham barcha sevimli taomlarni tozalashni xohlaysizmi?")) {
-                localStorage.setItem('teztaom_favorites', JSON.stringify([]));
-                showToast("Barcha sevimlilar tozalandi", "trash");
-                renderFavorites();
+            const favs = getSavedFavorites();
+            if (favs.length === 0) {
+                showToast("Sevimlilar ro'yxati allaqachon bo'sh", "info-circle");
+                return;
             }
+            localStorage.setItem('teztaom_favorites', JSON.stringify([]));
+            if (typeof favorites !== 'undefined') favorites = [];
+            if (typeof updateFavoritesUI === 'function') updateFavoritesUI();
+            showToast("Barcha sevimlilar tozalandi", "trash");
+            renderFavorites();
         }
 
         function addAllFavoritesToCart() {
             const favIds = getSavedFavorites();
             if (favIds.length === 0) return;
-            favIds.forEach(id => addToCart(id));
+            favIds.forEach(id => addToCart(id, 1, true));
             showToast(`${favIds.length} ta sevimli taom savatga qo'shildi!`, 'bag-check-fill');
             openCartDrawer();
         }
