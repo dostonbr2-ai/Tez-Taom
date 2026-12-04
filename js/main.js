@@ -490,6 +490,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (searchInput) {
     searchInput.addEventListener('keydown', handleHeaderSearch);
   }
+
+  const stickyHeader = document.querySelector('.site-sticky-header');
+  if (stickyHeader) {
+    const syncHeaderScroll = () => {
+      if (window.scrollY > 10) {
+        stickyHeader.classList.add('is-scrolled');
+      } else {
+        stickyHeader.classList.remove('is-scrolled');
+      }
+    };
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+    syncHeaderScroll();
+  }
 });
 
 function toggleMobileNav() {

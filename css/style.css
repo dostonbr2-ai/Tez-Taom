@@ -14,6 +14,7 @@ html {
   color: var(--color-text-title);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 body {
@@ -22,7 +23,26 @@ body {
   flex-direction: column;
   background-color: var(--color-page-bg);
   color: var(--color-text-title);
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.site-sticky-header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  background-color: rgba(250, 247, 240, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(31, 27, 22, 0.06);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-sticky-header.is-scrolled {
+  background-color: rgba(250, 247, 240, 0.97);
+  border-bottom-color: rgba(31, 27, 22, 0.1);
+  box-shadow: 0 4px 20px rgba(31, 27, 22, 0.06);
 }
 
 h1, h2, h3, h4, h5, h6 {
